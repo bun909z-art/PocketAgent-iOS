@@ -14,7 +14,7 @@ permissions:
 jobs:
   build-ios:
     name: Test & Build Unsigned iOS IPA
-    runs-on: macos-latest
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout repository
