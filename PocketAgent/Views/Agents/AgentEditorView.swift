@@ -78,6 +78,9 @@ struct AgentEditorView: View {
                             Text(channel.name).tag(UUID?.some(channel.id))
                         }
                     }
+                    .onChange(of: draft.preferredChannelID) { _ in
+                        draft.preferredModel = nil
+                    }
 
                     if let channelID = draft.preferredChannelID,
                        let channel = appState.channels.first(where: { $0.id == channelID }) {

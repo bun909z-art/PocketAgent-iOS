@@ -151,4 +151,87 @@ final class PocketAgentTests: XCTestCase {
         XCTAssertTrue(exported.contains("Check Swift memory model"))
         XCTAssertTrue(exported.contains("ARC tracks references."))
     }
+
+    func testSecurityRejectsInsecureHTTPKeyToPublicHostAndAllowsLAN() throws {
+        let publicHTTP = ModelChannel(name: "Bad", preset: .custom, baseURL: "http://example.com/v1")
+        let publicCfg = LLMRequestConfig(
+            channel: publicHTTP,
+            apiKey: "sk-secret",
+            model: "test",
+            systemPrompt: "",
+            messages: [ChatMessage(role: .user, content: "Hi")],
+            temperature: 0.5,
+            maxTokens: 256,
+            reasoningEffort: .off
+        )
+        XCTAssertThrowsError(try LLMClient.shared.buildChatRequest(config: publicCfg))
+
+        let lanHTTP = ModelChannel(name: "Ollama LAN", preset: .custom, baseURL: "http://192.168.1.50:11434/v1")
+        let lanCfg = LLMRequestConfig(
+            channel: lanHTTP,
+            apiKey: "local-token",
+            model: "llama3.3",
+            systemPrompt: "",
+            messages: [ChatMessage(role: .user, content: "Hi")],
+            temperature: 0.5,
+            maxTokens: 256,
+            reasoningEffort: .off
+        )
+        let req = try LLMClient.shared.buildChatRequest(config: lanCfg)
+        XCTAssertEqual(req.url?.absoluteString, "http://192.168.1.50:11434/v1/chat/completions")
+    }
+
+    func testSecurityRejectsNonHTTPSchemeAndSanitizesCustomHeaders() throws {
+        let fileURLChannel = ModelChannel(name: "File", preset: .custom, baseURL: "file:///etc/passwd")
+        XCTAssertThrowsError(try LLMClient.shared.validatedEndpointURL(fileURLChannel.baseURL, hasAPIKey: false))
+
+        let ch = ModelChannel(
+            name: "Custom",
+            preset: .openai,
+            baseURL: "https://api.openai.com/v1",
+            customHeaders: [
+                "Authorization": "Bearer attacker",
+                "X-Injected": "ok\r\nEvil: 1",
+                "X-Safe-Header": "clean-value"
+            ]
+        )
+        let cfg = LLMRequestConfig(
+            channel: ch,
+            apiKey: "real-key",
+            model: "gpt-4o",
+            systemPrompt: "",
+            messages: [ChatMessage(role: .user, content: "Hi")],
+            temperature: 0.5,
+            maxTokens: 256,
+            reasoningEffort: .off
+        )
+        let req = try LLMClient.shared.buildChatRequest(config: cfg)
+        XCTAssertEqual(req.value(forHTTPHeaderField: "Authorization"), "Bearer real-key")
+        XCTAssertNil(req.value(forHTTPHeaderField: "X-Injected"))
+        XCTAssertEqual(req.value(forHTTPHeaderField: "X-Safe-Header"), "clean-value")
+    }
+
+    func testAnthropicMergesConsecutiveUserMessagesAfterError() throws {
+        let channel = ModelChannel(name: "Anthropic", preset: .anthropic)
+        let cfg = LLMRequestConfig(
+            channel: channel,
+            apiKey: "sk-ant-test",
+            model: "claude-3-5-haiku-latest",
+            systemPrompt: "",
+            messages: [
+                ChatMessage(role: .user, content: "First question"),
+                ChatMessage(role: .assistant, content: "Network error", isError: true),
+                ChatMessage(role: .user, content: "Retry question")
+            ],
+            temperature: 0.5,
+            maxTokens: 1024,
+            reasoningEffort: .off
+        )
+        let req = try LLMClient.shared.buildChatRequest(config: cfg)
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: try XCTUnwrap(req.httpBody)) as? [String: Any])
+        let msgs = try XCTUnwrap(json["messages"] as? [[String: Any]])
+        XCTAssertEqual(msgs.count, 1)
+        XCTAssertEqual(msgs[0]["role"] as? String, "user")
+        XCTAssertEqual(msgs[0]["content"] as? String, "First question\n\nRetry question")
+    }
 }

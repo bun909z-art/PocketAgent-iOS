@@ -1,7 +1,9 @@
 import Foundation
+import Security
 
 enum LLMClientError: LocalizedError, Sendable {
     case invalidBaseURL(String)
+    case insecureEndpoint(String)
     case missingAPIKey(String)
     case httpError(statusCode: Int, message: String)
     case serverError(statusCode: Int, message: String)
@@ -11,6 +13,8 @@ enum LLMClientError: LocalizedError, Sendable {
         switch self {
         case .invalidBaseURL(let url):
             return "Invalid endpoint URL: \(url)"
+        case .insecureEndpoint(let host):
+            return "Refused to send API key over unencrypted HTTP to public host \"\(host)\". Use https:// instead."
         case .missingAPIKey(let channel):
             return "Missing API key for channel \"\(channel)\". Add it in Model Channels."
         case .httpError(let code, let message):
@@ -42,13 +46,35 @@ struct ChannelTestResult: Sendable {
 }
 
 /// Stateless async HTTP streaming client supporting OpenAI-compatible and Anthropic APIs.
+/// Hardened with ephemeral URLSession (no disk URLCache or cookies), TLS 1.2+,
+/// cleartext API-key guard for non-local hosts, and custom header sanitization.
 final class LLMClient: Sendable {
     static let shared = LLMClient()
 
+    private static let forbiddenCustomHeaders: Set<String> = [
+        "authorization",
+        "x-api-key",
+        "host",
+        "content-length",
+        "transfer-encoding",
+        "cookie"
+    ]
+
     private let session: URLSession
 
-    init(session: URLSession = .shared) {
-        self.session = session
+    init(session: URLSession? = nil) {
+        if let session {
+            self.session = session
+        } else {
+            let config = URLSessionConfiguration.ephemeral
+            config.urlCache = nil
+            config.httpShouldSetCookies = false
+            config.httpCookieAcceptPolicy = .never
+            config.tlsMinimumSupportedProtocolVersion = .TLSv12
+            config.timeoutIntervalForRequest = 180
+            config.timeoutIntervalForResource = 300
+            self.session = URLSession(configuration: config)
+        }
     }
 
     /// Streams normalized `StreamEvent` items for a chat completion turn.
@@ -149,9 +175,7 @@ final class LLMClient: Sendable {
     /// Fetches `/models` from OpenAI-compatible or Anthropic endpoints.
     func fetchModels(channel: ModelChannel, apiKey: String) async throws -> [String] {
         let base = channel.normalizedBaseURL
-        guard let url = URL(string: "\(base)/models") else {
-            throw LLMClientError.invalidBaseURL(base)
-        }
+        let url = try validatedEndpointURL("\(base)/models", hasAPIKey: !apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
@@ -174,8 +198,40 @@ final class LLMClient: Sendable {
             return []
         }
 
-        let ids = items.compactMap { $0["id"] as? String }.sorted()
-        return ids
+        return items.compactMap { $0["id"] as? String }.sorted()
+    }
+
+    // MARK: - Endpoint Security Validation
+
+    func validatedEndpointURL(_ raw: String, hasAPIKey: Bool) throws -> URL {
+        guard let url = URL(string: raw),
+              let scheme = url.scheme?.lowercased(),
+              (scheme == "https" || scheme == "http"),
+              let host = url.host?.lowercased(),
+              !host.isEmpty else {
+            throw LLMClientError.invalidBaseURL(raw)
+        }
+
+        if scheme == "http" && hasAPIKey && !Self.isLocalHost(host) {
+            throw LLMClientError.insecureEndpoint(host)
+        }
+
+        return url
+    }
+
+    static func isLocalHost(_ host: String) -> Bool {
+        let h = host.lowercased()
+        if h == "localhost" || h == "127.0.0.1" || h == "::1" || h.hasSuffix(".local") {
+            return true
+        }
+        let octets = h.split(separator: ".").compactMap { Int($0) }
+        if octets.count == 4 && octets.allSatisfy({ (0...255).contains($0) }) {
+            if octets[0] == 10 { return true }
+            if octets[0] == 192 && octets[1] == 168 { return true }
+            if octets[0] == 172 && (16...31).contains(octets[1]) { return true }
+            if octets[0] == 127 { return true }
+        }
+        return false
     }
 
     // MARK: - Request Builders
@@ -190,16 +246,16 @@ final class LLMClient: Sendable {
             endpointPath = base.hasSuffix("/messages") ? base : "\(base)/messages"
         }
 
-        guard let url = URL(string: endpointPath) else {
-            throw LLMClientError.invalidBaseURL(endpointPath)
-        }
+        let trimmedKey = config.apiKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        let url = try validatedEndpointURL(endpointPath, hasAPIKey: !trimmedKey.isEmpty)
 
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.timeoutInterval = 180
+        request.cachePolicy = .reloadIgnoringLocalAndRemoteCacheData
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("text/event-stream", forHTTPHeaderField: "Accept")
-        applyAuthHeaders(to: &request, channel: config.channel, apiKey: config.apiKey)
+        applyAuthHeaders(to: &request, channel: config.channel, apiKey: trimmedKey)
 
         let bodyObject: [String: Any]
         switch config.channel.protocolType {
@@ -231,8 +287,15 @@ final class LLMClient: Sendable {
             request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
         }
 
-        for (headerKey, headerValue) in channel.customHeaders where !headerKey.isEmpty {
-            request.setValue(headerValue, forHTTPHeaderField: headerKey)
+        for (rawKey, rawValue) in channel.customHeaders {
+            let key = rawKey.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !key.isEmpty,
+                  !Self.forbiddenCustomHeaders.contains(key.lowercased()),
+                  !key.contains("\r"), !key.contains("\n"),
+                  !rawValue.contains("\r"), !rawValue.contains("\n") else {
+                continue
+            }
+            request.setValue(rawValue.trimmingCharacters(in: .whitespacesAndNewlines), forHTTPHeaderField: key)
         }
     }
 
@@ -279,14 +342,24 @@ final class LLMClient: Sendable {
     }
 
     private func buildAnthropicBody(config: LLMRequestConfig) -> [String: Any] {
-        var payloadMessages: [[String: Any]] = []
+        // Anthropic Messages API strictly requires alternating user/assistant turns starting with user.
+        var normalized: [(role: String, content: String)] = []
         for msg in config.messages where !msg.isError && msg.role != .system {
             let trimmed = msg.content.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else { continue }
-            payloadMessages.append([
-                "role": msg.role.rawValue,
-                "content": msg.content
-            ])
+            let role = msg.role.rawValue
+            if normalized.isEmpty && role != MessageRole.user.rawValue {
+                continue
+            }
+            if let last = normalized.last, last.role == role {
+                normalized[normalized.count - 1].content += "\n\n" + msg.content
+            } else {
+                normalized.append((role: role, content: msg.content))
+            }
+        }
+
+        let payloadMessages: [[String: Any]] = normalized.map {
+            ["role": $0.role, "content": $0.content]
         }
 
         var body: [String: Any] = [

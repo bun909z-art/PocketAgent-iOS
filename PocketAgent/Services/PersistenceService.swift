@@ -15,6 +15,10 @@ final class PersistenceService: Sendable {
             self.baseDirectory = appSupport.appendingPathComponent("PocketAgent", isDirectory: true)
         }
         try? FileManager.default.createDirectory(at: baseDirectory, withIntermediateDirectories: true)
+        var excludedURL = baseDirectory
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? excludedURL.setResourceValues(values)
     }
 
     func save<T: Encodable>(_ value: T, to filename: String) {

@@ -285,6 +285,9 @@ final class AppState: ObservableObject {
 
     func deleteMessage(messageID: UUID) {
         guard let sIdx = currentSessionIndex else { return }
+        if sessions[sIdx].messages.first(where: { $0.id == messageID })?.isStreaming == true {
+            stopGeneration()
+        }
         sessions[sIdx].messages.removeAll { $0.id == messageID }
         sessions[sIdx].updatedAt = Date()
         persistSessions()
@@ -452,6 +455,8 @@ final class AppState: ObservableObject {
 
         isGenerating = true
         let startTime = Date()
+        let maxBufferBytes = 2 * 1024 * 1024
+        let uiFlushInterval: TimeInterval = 0.05
 
         let requestConfig = LLMRequestConfig(
             channel: channel,
@@ -470,6 +475,27 @@ final class AppState: ObservableObject {
             var thinkingDuration: Double?
             var promptTokens: Int?
             var completionTokens: Int?
+            var pendingReasoning = ""
+            var pendingContent = ""
+            var totalStreamedBytes = 0
+            var lastFlushAt = Date.distantPast
+
+            func flushPendingIfNeeded(force: Bool) {
+                guard !pendingReasoning.isEmpty || !pendingContent.isEmpty else { return }
+                let now = Date()
+                if !force && now.timeIntervalSince(lastFlushAt) < uiFlushInterval {
+                    return
+                }
+                let rChunk = pendingReasoning
+                let cChunk = pendingContent
+                pendingReasoning = ""
+                pendingContent = ""
+                lastFlushAt = now
+                self.mutateMessage(sessionID: targetSessionID, messageID: assistantMessageID) { msg in
+                    if !rChunk.isEmpty { msg.reasoning += rChunk }
+                    if !cChunk.isEmpty { msg.content += cChunk }
+                }
+            }
 
             do {
                 let stream = self.llmClient.streamChat(config: requestConfig)
@@ -480,16 +506,20 @@ final class AppState: ObservableObject {
                         if firstReasoningAt == nil {
                             firstReasoningAt = Date()
                         }
-                        self.mutateMessage(sessionID: targetSessionID, messageID: assistantMessageID) { msg in
-                            msg.reasoning += delta
+                        if totalStreamedBytes < maxBufferBytes {
+                            pendingReasoning += delta
+                            totalStreamedBytes += delta.utf8.count
+                            flushPendingIfNeeded(force: false)
                         }
 
                     case .contentDelta(let delta):
                         if let reasoningStart = firstReasoningAt, thinkingDuration == nil {
                             thinkingDuration = Date().timeIntervalSince(reasoningStart)
                         }
-                        self.mutateMessage(sessionID: targetSessionID, messageID: assistantMessageID) { msg in
-                            msg.content += delta
+                        if totalStreamedBytes < maxBufferBytes {
+                            pendingContent += delta
+                            totalStreamedBytes += delta.utf8.count
+                            flushPendingIfNeeded(force: false)
                         }
 
                     case .usage(let prompt, let completion):
@@ -501,6 +531,7 @@ final class AppState: ObservableObject {
                     }
                 }
 
+                flushPendingIfNeeded(force: true)
                 let totalDuration = Date().timeIntervalSince(startTime)
                 self.mutateMessage(sessionID: targetSessionID, messageID: assistantMessageID) { msg in
                     msg.isStreaming = false
@@ -518,10 +549,12 @@ final class AppState: ObservableObject {
                     }
                 }
             } catch is CancellationError {
+                flushPendingIfNeeded(force: true)
                 self.mutateMessage(sessionID: targetSessionID, messageID: assistantMessageID) { msg in
                     msg.isStreaming = false
                 }
             } catch {
+                flushPendingIfNeeded(force: true)
                 self.mutateMessage(sessionID: targetSessionID, messageID: assistantMessageID) { msg in
                     msg.isStreaming = false
                     msg.isError = true
