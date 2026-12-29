@@ -1,0 +1,520 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EED0BD61C247C673AEFA3418 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD458CC23A9C0CB8A010521D /* AppState.swift */; };
+		2F8A9F5F6EFDB0E681655801 /* PocketAgentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72FED8FC706141DBAA875C88 /* PocketAgentApp.swift */; };
+		A5B9BC840093FAD8B864B370 /* AgentProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B6F5BFB140C06038B27F062 /* AgentProfile.swift */; };
+		CEF05A94FA43E8BFFF5E4AB0 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E80D3CB5ED8E47E2FA743A97 /* AppTheme.swift */; };
+		A7507F4D5F040854F1D28621 /* ChatSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCFD03D69948E00519C8011 /* ChatSession.swift */; };
+		7EF786A49A7CD0176EFC2247 /* ModelChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8DFD34C107D6732E7CEDB5 /* ModelChannel.swift */; };
+		EC384C478CCC4F7104B66768 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0B43FB399E6D82DBDB5F940 /* KeychainService.swift */; };
+		394274CDAACF830083B457FB /* LLMClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1441BBD164180604677142C4 /* LLMClient.swift */; };
+		1597391F98A73711EFF3B0B4 /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3273B640EF95965EA1E38692 /* Localization.swift */; };
+		185CE757220F2042ED487F9D /* MarkdownParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE98DB362EDECEE7EA8B84E0 /* MarkdownParser.swift */; };
+		5ECE8F0E781C4089F355AABF /* PersistenceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED92D4716447D3C599597F95 /* PersistenceService.swift */; };
+		484224EBEB46E541F0D47008 /* StreamingParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC43742D31AED4999B108059 /* StreamingParser.swift */; };
+		DFE5FAF40F028E5081F78305 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AD8980C7FDA5304F4DAFE3 /* MainTabView.swift */; };
+		DD3177DDF6CF0848B1736897 /* AgentEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 485CD52DFA748ED16A949211 /* AgentEditorView.swift */; };
+		F4E9D4A26CB5A7C81A55FFF0 /* AgentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 488C462A2B595745084B568F /* AgentsView.swift */; };
+		57179AF408BAEBBAF7CCD151 /* ChannelEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2090E9F79B8632524F7A361 /* ChannelEditorView.swift */; };
+		122A7F272483AE798ADCF223 /* ChannelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C9D3806E5EA08275A475259 /* ChannelsView.swift */; };
+		102E7A0B77B9EDE8F9A52F4D /* AgentSwitcherBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1B30575B63DB824D3F10CBA /* AgentSwitcherBar.swift */; };
+		C29C29C567BED78001FD1A44 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11E4A63CD092407756F396A8 /* ChatView.swift */; };
+		8B3C45E1C41FD1C17BD27AC3 /* ComposerBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD3706299A6084022658EE24 /* ComposerBarView.swift */; };
+		975450A841F743636E445FDF /* MarkdownMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F476B62CD6239F7AE0BDD29 /* MarkdownMessageView.swift */; };
+		C38715C80159AB69A835AC35 /* MessageBubbleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47C1A0B2D1A45377DB0AFCA5 /* MessageBubbleView.swift */; };
+		88217EAD6736E48076BFA39A /* ModelPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF7802BE1A8CD80D2FA84CF9 /* ModelPickerSheet.swift */; };
+		BDD9BE0746F3C88061719B90 /* ThinkingBlockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F5470C2B0EA591E1D0CDD9 /* ThinkingBlockView.swift */; };
+		227E0961E3FE237012359691 /* SessionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDE799BD6F1ECB3F6E2AFA77 /* SessionsView.swift */; };
+		DD4457A5ECE351F366ED3CC4 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBAA31E959A8BC2963CE5137 /* SettingsView.swift */; };
+		2CC10E4017136E8638E70B2A /* PocketAgentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0547A0F23B98FD94FD1FBB5 /* PocketAgentTests.swift */; };
+		A84F924814A5A6AF106C2AC3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 62579B1E3BA9DC3AB32F25E6 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A381C48943CE86DF8D45F366 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 43047F274C99F00AFD022764 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0DA8B7175526769454F09066;
+			remoteInfo = PocketAgent;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		F62601CACD11901961912C03 /* PocketAgent.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PocketAgent.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		29BDB8F7D1FE8F48675FB725 /* PocketAgentTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PocketAgentTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		CD458CC23A9C0CB8A010521D /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppState.swift"; path = "PocketAgent/App/AppState.swift"; sourceTree = SOURCE_ROOT; };
+		72FED8FC706141DBAA875C88 /* PocketAgentApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PocketAgentApp.swift"; path = "PocketAgent/App/PocketAgentApp.swift"; sourceTree = SOURCE_ROOT; };
+		7B6F5BFB140C06038B27F062 /* AgentProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AgentProfile.swift"; path = "PocketAgent/Models/AgentProfile.swift"; sourceTree = SOURCE_ROOT; };
+		E80D3CB5ED8E47E2FA743A97 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppTheme.swift"; path = "PocketAgent/Models/AppTheme.swift"; sourceTree = SOURCE_ROOT; };
+		3FCFD03D69948E00519C8011 /* ChatSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatSession.swift"; path = "PocketAgent/Models/ChatSession.swift"; sourceTree = SOURCE_ROOT; };
+		FA8DFD34C107D6732E7CEDB5 /* ModelChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ModelChannel.swift"; path = "PocketAgent/Models/ModelChannel.swift"; sourceTree = SOURCE_ROOT; };
+		A0B43FB399E6D82DBDB5F940 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainService.swift"; path = "PocketAgent/Services/KeychainService.swift"; sourceTree = SOURCE_ROOT; };
+		1441BBD164180604677142C4 /* LLMClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LLMClient.swift"; path = "PocketAgent/Services/LLMClient.swift"; sourceTree = SOURCE_ROOT; };
+		3273B640EF95965EA1E38692 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Localization.swift"; path = "PocketAgent/Services/Localization.swift"; sourceTree = SOURCE_ROOT; };
+		DE98DB362EDECEE7EA8B84E0 /* MarkdownParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MarkdownParser.swift"; path = "PocketAgent/Services/MarkdownParser.swift"; sourceTree = SOURCE_ROOT; };
+		ED92D4716447D3C599597F95 /* PersistenceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PersistenceService.swift"; path = "PocketAgent/Services/PersistenceService.swift"; sourceTree = SOURCE_ROOT; };
+		AC43742D31AED4999B108059 /* StreamingParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StreamingParser.swift"; path = "PocketAgent/Services/StreamingParser.swift"; sourceTree = SOURCE_ROOT; };
+		56AD8980C7FDA5304F4DAFE3 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainTabView.swift"; path = "PocketAgent/Views/MainTabView.swift"; sourceTree = SOURCE_ROOT; };
+		485CD52DFA748ED16A949211 /* AgentEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AgentEditorView.swift"; path = "PocketAgent/Views/Agents/AgentEditorView.swift"; sourceTree = SOURCE_ROOT; };
+		488C462A2B595745084B568F /* AgentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AgentsView.swift"; path = "PocketAgent/Views/Agents/AgentsView.swift"; sourceTree = SOURCE_ROOT; };
+		E2090E9F79B8632524F7A361 /* ChannelEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChannelEditorView.swift"; path = "PocketAgent/Views/Channels/ChannelEditorView.swift"; sourceTree = SOURCE_ROOT; };
+		8C9D3806E5EA08275A475259 /* ChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChannelsView.swift"; path = "PocketAgent/Views/Channels/ChannelsView.swift"; sourceTree = SOURCE_ROOT; };
+		F1B30575B63DB824D3F10CBA /* AgentSwitcherBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AgentSwitcherBar.swift"; path = "PocketAgent/Views/Chat/AgentSwitcherBar.swift"; sourceTree = SOURCE_ROOT; };
+		11E4A63CD092407756F396A8 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChatView.swift"; path = "PocketAgent/Views/Chat/ChatView.swift"; sourceTree = SOURCE_ROOT; };
+		BD3706299A6084022658EE24 /* ComposerBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ComposerBarView.swift"; path = "PocketAgent/Views/Chat/ComposerBarView.swift"; sourceTree = SOURCE_ROOT; };
+		7F476B62CD6239F7AE0BDD29 /* MarkdownMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MarkdownMessageView.swift"; path = "PocketAgent/Views/Chat/MarkdownMessageView.swift"; sourceTree = SOURCE_ROOT; };
+		47C1A0B2D1A45377DB0AFCA5 /* MessageBubbleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MessageBubbleView.swift"; path = "PocketAgent/Views/Chat/MessageBubbleView.swift"; sourceTree = SOURCE_ROOT; };
+		AF7802BE1A8CD80D2FA84CF9 /* ModelPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ModelPickerSheet.swift"; path = "PocketAgent/Views/Chat/ModelPickerSheet.swift"; sourceTree = SOURCE_ROOT; };
+		63F5470C2B0EA591E1D0CDD9 /* ThinkingBlockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThinkingBlockView.swift"; path = "PocketAgent/Views/Chat/ThinkingBlockView.swift"; sourceTree = SOURCE_ROOT; };
+		EDE799BD6F1ECB3F6E2AFA77 /* SessionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SessionsView.swift"; path = "PocketAgent/Views/Sessions/SessionsView.swift"; sourceTree = SOURCE_ROOT; };
+		EBAA31E959A8BC2963CE5137 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "PocketAgent/Views/Settings/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		E0547A0F23B98FD94FD1FBB5 /* PocketAgentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PocketAgentTests.swift"; path = "PocketAgentTests/PocketAgentTests.swift"; sourceTree = SOURCE_ROOT; };
+		62579B1E3BA9DC3AB32F25E6 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "PocketAgent/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		1501441F0F2AD5B7745DF5C0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "PocketAgent/Info.plist"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F001BC2AF9EB5498B3360756 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D6B208DB47DA230159E08E40 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DF891E785808226D241F246E /*  */ = {
+			isa = PBXGroup;
+			children = (
+				CC8C0F645A56AB01B4047C4F /* PocketAgent */,
+				1530CB1D1C695353251A480A /* PocketAgentTests */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CC8C0F645A56AB01B4047C4F /* PocketAgent */ = {
+			isa = PBXGroup;
+			children = (
+				62579B1E3BA9DC3AB32F25E6 /* Assets.xcassets */,
+				1501441F0F2AD5B7745DF5C0 /* Info.plist */,
+				BFF8BAA667BD0848021774E6 /* App */,
+				20F24BE31BA1C1EAE60EB5FA /* Models */,
+				A695E2E975D6DAC2A9D58245 /* Services */,
+				565391532ACD37E8DC8857B2 /* Views */,
+			);
+			name = "PocketAgent";
+			sourceTree = "<group>";
+		};
+		1530CB1D1C695353251A480A /* PocketAgentTests */ = {
+			isa = PBXGroup;
+			children = (
+				E0547A0F23B98FD94FD1FBB5 /* PocketAgentTests.swift */,
+			);
+			name = "PocketAgentTests";
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F62601CACD11901961912C03 /* PocketAgent.app */,
+				29BDB8F7D1FE8F48675FB725 /* PocketAgentTests.xctest */,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		BFF8BAA667BD0848021774E6 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				72FED8FC706141DBAA875C88 /* PocketAgentApp.swift */,
+				CD458CC23A9C0CB8A010521D /* AppState.swift */,
+			);
+			name = "App";
+			sourceTree = "<group>";
+		};
+		20F24BE31BA1C1EAE60EB5FA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3FCFD03D69948E00519C8011 /* ChatSession.swift */,
+				7B6F5BFB140C06038B27F062 /* AgentProfile.swift */,
+				E80D3CB5ED8E47E2FA743A97 /* AppTheme.swift */,
+				FA8DFD34C107D6732E7CEDB5 /* ModelChannel.swift */,
+			);
+			name = "Models";
+			sourceTree = "<group>";
+		};
+		A695E2E975D6DAC2A9D58245 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				1441BBD164180604677142C4 /* LLMClient.swift */,
+				3273B640EF95965EA1E38692 /* Localization.swift */,
+				A0B43FB399E6D82DBDB5F940 /* KeychainService.swift */,
+				AC43742D31AED4999B108059 /* StreamingParser.swift */,
+				DE98DB362EDECEE7EA8B84E0 /* MarkdownParser.swift */,
+				ED92D4716447D3C599597F95 /* PersistenceService.swift */,
+			);
+			name = "Services";
+			sourceTree = "<group>";
+		};
+		565391532ACD37E8DC8857B2 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				56AD8980C7FDA5304F4DAFE3 /* MainTabView.swift */,
+				11D9DC5746F081F9C3625B8F /* Agents */,
+				062F10579B3E91761D539ED5 /* Channels */,
+				EA87D9894DAB470B1CE6371B /* Chat */,
+				B990C141EF23128D17C1B415 /* Sessions */,
+				06D62DCE62540C8DACA32AB2 /* Settings */,
+			);
+			name = "Views";
+			sourceTree = "<group>";
+		};
+		11D9DC5746F081F9C3625B8F /* Agents */ = {
+			isa = PBXGroup;
+			children = (
+				485CD52DFA748ED16A949211 /* AgentEditorView.swift */,
+				488C462A2B595745084B568F /* AgentsView.swift */,
+			);
+			name = "Agents";
+			sourceTree = "<group>";
+		};
+		062F10579B3E91761D539ED5 /* Channels */ = {
+			isa = PBXGroup;
+			children = (
+				8C9D3806E5EA08275A475259 /* ChannelsView.swift */,
+				E2090E9F79B8632524F7A361 /* ChannelEditorView.swift */,
+			);
+			name = "Channels";
+			sourceTree = "<group>";
+		};
+		EA87D9894DAB470B1CE6371B /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				11E4A63CD092407756F396A8 /* ChatView.swift */,
+				47C1A0B2D1A45377DB0AFCA5 /* MessageBubbleView.swift */,
+				63F5470C2B0EA591E1D0CDD9 /* ThinkingBlockView.swift */,
+				7F476B62CD6239F7AE0BDD29 /* MarkdownMessageView.swift */,
+				AF7802BE1A8CD80D2FA84CF9 /* ModelPickerSheet.swift */,
+				BD3706299A6084022658EE24 /* ComposerBarView.swift */,
+				F1B30575B63DB824D3F10CBA /* AgentSwitcherBar.swift */,
+			);
+			name = "Chat";
+			sourceTree = "<group>";
+		};
+		B990C141EF23128D17C1B415 /* Sessions */ = {
+			isa = PBXGroup;
+			children = (
+				EDE799BD6F1ECB3F6E2AFA77 /* SessionsView.swift */,
+			);
+			name = "Sessions";
+			sourceTree = "<group>";
+		};
+		06D62DCE62540C8DACA32AB2 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				EBAA31E959A8BC2963CE5137 /* SettingsView.swift */,
+			);
+			name = "Settings";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0DA8B7175526769454F09066 /* PocketAgent */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "PocketAgent" */;
+			buildPhases = (
+				8682261519D15BD64A9E5D31 /* Sources */,
+				F001BC2AF9EB5498B3360756 /* Frameworks */,
+				E28FAD8F60ECDED9B4AD087A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PocketAgent;
+			productName = PocketAgent;
+			productReference = F62601CACD11901961912C03 /* PocketAgent.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A455349B944B3C437D1CED85 /* PocketAgentTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48751F087EE6031B0313610C /* Build configuration list for PBXNativeTarget "PocketAgentTests" */;
+			buildPhases = (
+				29BEEA3D856852A8CC3247ED /* Sources */,
+				D6B208DB47DA230159E08E40 /* Frameworks */,
+				96B4702EF39C73C4DCF44E6C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				95A90DAF3934923640257506 /* PBXTargetDependency */,
+			);
+			name = PocketAgentTests;
+			productName = PocketAgentTests;
+			productReference = 29BDB8F7D1FE8F48675FB725 /* PocketAgentTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		43047F274C99F00AFD022764 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0DA8B7175526769454F09066 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					A455349B944B3C437D1CED85 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 0DA8B7175526769454F09066;
+					};
+				};
+			};
+			buildConfigurationList = 3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "PocketAgent" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DF891E785808226D241F246E;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0DA8B7175526769454F09066 /* PocketAgent */,
+				A455349B944B3C437D1CED85 /* PocketAgentTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E28FAD8F60ECDED9B4AD087A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A84F924814A5A6AF106C2AC3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		96B4702EF39C73C4DCF44E6C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8682261519D15BD64A9E5D31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EED0BD61C247C673AEFA3418 /* AppState.swift in Sources */,
+				2F8A9F5F6EFDB0E681655801 /* PocketAgentApp.swift in Sources */,
+				A5B9BC840093FAD8B864B370 /* AgentProfile.swift in Sources */,
+				CEF05A94FA43E8BFFF5E4AB0 /* AppTheme.swift in Sources */,
+				A7507F4D5F040854F1D28621 /* ChatSession.swift in Sources */,
+				7EF786A49A7CD0176EFC2247 /* ModelChannel.swift in Sources */,
+				EC384C478CCC4F7104B66768 /* KeychainService.swift in Sources */,
+				394274CDAACF830083B457FB /* LLMClient.swift in Sources */,
+				1597391F98A73711EFF3B0B4 /* Localization.swift in Sources */,
+				185CE757220F2042ED487F9D /* MarkdownParser.swift in Sources */,
+				5ECE8F0E781C4089F355AABF /* PersistenceService.swift in Sources */,
+				484224EBEB46E541F0D47008 /* StreamingParser.swift in Sources */,
+				DFE5FAF40F028E5081F78305 /* MainTabView.swift in Sources */,
+				DD3177DDF6CF0848B1736897 /* AgentEditorView.swift in Sources */,
+				F4E9D4A26CB5A7C81A55FFF0 /* AgentsView.swift in Sources */,
+				57179AF408BAEBBAF7CCD151 /* ChannelEditorView.swift in Sources */,
+				122A7F272483AE798ADCF223 /* ChannelsView.swift in Sources */,
+				102E7A0B77B9EDE8F9A52F4D /* AgentSwitcherBar.swift in Sources */,
+				C29C29C567BED78001FD1A44 /* ChatView.swift in Sources */,
+				8B3C45E1C41FD1C17BD27AC3 /* ComposerBarView.swift in Sources */,
+				975450A841F743636E445FDF /* MarkdownMessageView.swift in Sources */,
+				C38715C80159AB69A835AC35 /* MessageBubbleView.swift in Sources */,
+				88217EAD6736E48076BFA39A /* ModelPickerSheet.swift in Sources */,
+				BDD9BE0746F3C88061719B90 /* ThinkingBlockView.swift in Sources */,
+				227E0961E3FE237012359691 /* SessionsView.swift in Sources */,
+				DD4457A5ECE351F366ED3CC4 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29BEEA3D856852A8CC3247ED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2CC10E4017136E8638E70B2A /* PocketAgentTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		95A90DAF3934923640257506 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0DA8B7175526769454F09066 /* PocketAgent */;
+			targetProxy = A381C48943CE86DF8D45F366 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		855D4B0C75ECD556474FD8F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4E74312DBBD620AE1CB5D771 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		967DE5DAE8F9C3546488D3FD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PocketAgent/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pocketagent.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		70A5F3AAC43D0790B57ED51A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PocketAgent/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.pocketagent.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+		616BE68C55EDB13288068B2F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pocketagent.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketAgent.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PocketAgent";
+			};
+			name = Debug;
+		};
+		E78E6D81968C56020FDC7FF2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pocketagent.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PocketAgent.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PocketAgent";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "PocketAgent" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				855D4B0C75ECD556474FD8F5 /* Debug */,
+				4E74312DBBD620AE1CB5D771 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "PocketAgent" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				967DE5DAE8F9C3546488D3FD /* Debug */,
+				70A5F3AAC43D0790B57ED51A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		48751F087EE6031B0313610C /* Build configuration list for PBXNativeTarget "PocketAgentTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				616BE68C55EDB13288068B2F /* Debug */,
+				E78E6D81968C56020FDC7FF2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 43047F274C99F00AFD022764 /* Project object */;
+}

@@ -1,0 +1,51 @@
+name: PocketAgent
+options:
+  bundleIdPrefix: com.pocketagent
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  PocketAgent:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: PocketAgent
+        excludes:
+          - Info.plist
+    info:
+      path: PocketAgent/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pocketagent.ios
+        INFOPLIST_FILE: PocketAgent/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+
+  PocketAgentTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: PocketAgentTests
+    dependencies:
+      - target: PocketAgent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pocketagent.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PocketAgent.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PocketAgent"
+        BUNDLE_LOADER: "$(TEST_HOST)"
