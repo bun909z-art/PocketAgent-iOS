@@ -480,7 +480,7 @@ final class AppState: ObservableObject {
             var totalStreamedBytes = 0
             var lastFlushAt = Date.distantPast
 
-            func flushPendingIfNeeded(force: Bool) {
+            @MainActor func flushPendingIfNeeded(force: Bool) {
                 guard !pendingReasoning.isEmpty || !pendingContent.isEmpty else { return }
                 let now = Date()
                 if !force && now.timeIntervalSince(lastFlushAt) < uiFlushInterval {
