@@ -14,15 +14,15 @@ permissions:
 jobs:
   build-ios:
     name: Test & Build Unsigned iOS IPA
-    runs-on: macos-15
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Select Xcode
+      - name: Check Xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+          xcode-select -p
           xcodebuild -version
 
       - name: Run Unit Tests (iOS Simulator)
